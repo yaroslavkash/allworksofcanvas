@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>football</title>
+    <style>
+        body { margin: 0; }
+        #field {
+            width: 100vw;
+            height: 100vh;
+            background: green;
+            position: relative;
+            overflow: hidden;
+        }
+        #ball {
+            width: 100px;
+            height: 100px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg') no-repeat center/contain;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: left 0.4s, top 0.4s;
+        }
+    </style>
+</head>
+<body>
+    <div id="field">
+        <div id="ball"></div>
+    </div>
+
+    <script>
+        const field = document.getElementById('field');
+        const ball = document.getElementById('ball');
+
+        field.addEventListener('click', function(e) {
+            const fieldRect = field.getBoundingClientRect();
+
+            let x = e.clientX - fieldRect.left;
+            let y = e.clientY - fieldRect.top;
+
+            const halfSize = 50;
+
+            x = Math.max(halfSize, Math.min(x, fieldRect.width - halfSize));
+            y = Math.max(halfSize, Math.min(y, fieldRect.height - halfSize));
+
+            ball.style.left = (x - halfSize) + 'px';
+            ball.style.top = (y - halfSize) + 'px';
+        });
+    </script>
+</body>
+</html>

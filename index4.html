@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 300px;
+        }
+        li {
+            background: #fff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        li.selected {
+            background: orange;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <ul id="book-list">
+        <li>One</li>
+        <li>Two</li>
+        <li>Three</li>
+        <li>Four</li>
+        <li>Five</li>
+    </ul>
+
+    <script>
+        const books = document.querySelectorAll('#book-list li');
+        let selectedBook = null;
+
+        books.forEach(book => {
+            book.addEventListener('click', () => {
+                if (selectedBook) {
+                    selectedBook.classList.remove('selected');
+                }
+                book.classList.add('selected');
+                selectedBook = book;
+            });
+        });
+    </script>
+</body>
+</html>

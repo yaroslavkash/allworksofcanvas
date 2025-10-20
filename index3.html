@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        body {
+            justify-content: center;
+            background: #f0f0f0;
+        }
+        #traffic-light {
+            width: 100px;
+            background: #333;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .light {
+            width: 60px;
+            height: 60px;
+            background: #111;
+            border-radius: 50%;
+            margin: 0 auto;
+            transition: background 0.3s;
+        }
+        .red.active { background: red; }
+        .yellow.active { background: yellow; }
+        .green.active { background: green; }
+        button {
+            margin-top: 30px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="traffic-light">
+        <div class="light red active"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+    </div>
+    <button id="change-light">change color</button>
+
+    <script>
+        const lights = document.querySelectorAll('.light');
+        const button = document.getElementById('change-light');
+        let current = 0;
+
+        button.addEventListener('click', () => {
+            lights[current].classList.remove('active');
+            current = (current + 1) % lights.length;
+            lights[current].classList.add('active');
+        });
+    </script>
+</body>
+</html>
